@@ -45,7 +45,7 @@ You can run the checks yourself at any time: `python tests/check_results.py`.
 
 ### 1. Build the dataset and explore lengths
 
-Lesson to revisit: Module 7, lesson 1; Module 8, lesson 3.
+Lesson to revisit: Module 7, lesson 1; Module 8, lesson 4.
 
 Read the three UniProt files (the queries in `data/get-data.sh` use `keyword:KW-0418`, `keyword:KW-0645` and `keyword:KW-0407`, each with `reviewed:true AND organism_id:9606 AND fragment:false AND length:[100 TO 1000]`). Drop any protein carrying more than one of the three keywords, then sample 120 from each class with `random_state=0`. Report the length distribution per class and how many protein families each class spans. Keep the Protein families column: task 4 needs it.
 
@@ -53,7 +53,7 @@ Read the three UniProt files (the queries in `data/get-data.sh` use `keyword:KW-
 
 ### 2. Composition and k-mer features
 
-Lesson to revisit: Module 8, lessons 2 and 3.
+Lesson to revisit: Module 8, lessons 3 and 4.
 
 Build amino-acid composition (20 numbers) and composition plus dipeptide frequencies (420 numbers) for every protein. Score both with scaled logistic regression and 5-fold stratified cross-validation, next to a length-only baseline.
 
@@ -61,7 +61,7 @@ Build amino-acid composition (20 numbers) and composition plus dipeptide frequen
 
 ### 3. ESM-2 embeddings
 
-Lesson to revisit: Module 8, lesson 7.
+Lesson to revisit: Module 8, lesson 8.
 
 Embed every sequence with `facebook/esm2_t6_8M_UR50D` and average over residues to get one vector per protein. Score them with the same model and the same folds.
 
@@ -69,7 +69,7 @@ Embed every sequence with `facebook/esm2_t6_8M_UR50D` and average over residues 
 
 ### 4. Compare, with a leakage check
 
-Lesson to revisit: Module 8, lesson 10.
+Lesson to revisit: Module 8, lesson 11.
 
 Measure how often a random split puts a family member in both parts. Rescore both feature sets with `GroupKFold` grouped by family, and again by the top-level group only. Save every number from tasks 2 to 4 in `results/metrics.tsv`.
 
@@ -77,7 +77,7 @@ Measure how often a random split puts a family member in both parts. Rescore bot
 
 ### 5. Look at the errors
 
-Lesson to revisit: Module 8, lessons 3 and 10.
+Lesson to revisit: Module 8, lessons 4 and 11.
 
 Get out-of-fold predictions for the ESM-2 features under the family split and build a confusion matrix. List the misclassified proteins with their gene names and families in `results/errors.tsv`, and look for a pattern.
 
@@ -85,7 +85,7 @@ Get out-of-fold predictions for the ESM-2 features under the family split and bu
 
 ### 6. Write a short honest report
 
-Lesson to revisit: Module 8, lesson 10.
+Lesson to revisit: Module 8, lesson 11.
 
 In `results/report.md`, write six short sections with the headings **Question**, **Answer**, **Methods**, **Results**, **Errors** and **Limits**, in that order. Use the numbers you recorded, and say plainly which split each one came from.
 
